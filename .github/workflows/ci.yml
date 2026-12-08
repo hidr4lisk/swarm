@@ -7,6 +7,10 @@ on:
     branches: [main]
   pull_request:
 
+# Auditoría Policía 2026-12-08 (R3): token de solo lectura.
+permissions:
+  contents: read
+
 jobs:
   test:
     runs-on: ubuntu-latest
