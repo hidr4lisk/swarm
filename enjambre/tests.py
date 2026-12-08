@@ -916,7 +916,7 @@ class CarpetaDeLaMesaTests(TestCase):
                 enj = Enjambre(sesion)
                 self.assertFalse(enj._turno_libre('/armar hacé un informe'))
                 # ruta absoluta nombrada por el humano → ese turno trabaja donde él dijo
-                self.assertTrue(enj._turno_libre('/armar revisá /home/fede/repos/algo y arreglalo'))
+                self.assertTrue(enj._turno_libre('/armar revisá /home/usuario/repos/algo y arreglalo'))
                 self.assertTrue(enj._turno_libre('mirá ~/.config/app/config.toml'))
                 # marcador explícito
                 self.assertTrue(enj._turno_libre('/libre tocá lo que necesites'))
@@ -993,7 +993,7 @@ class CierreForzadoTests(TestCase):
         from .providers import openai_compat
         pide_tool = {'choices': [{'message': {'tool_calls': [
             {'id': '1', 'function': {'name': 'inspect', 'arguments': '{}'}}]}}]}
-        resumen = {'choices': [{'message': {'content': 'Resumen: escribí /home/fede/saludo3.txt'}}]}
+        resumen = {'choices': [{'message': {'content': 'Resumen: escribí /home/usuario/saludo3.txt'}}]}
 
         def fake(url, payload, headers, timeout):
             # la ronda de cierre es la ÚNICA sin 'tools' → devuelve el texto; el resto pide tool.
@@ -1002,7 +1002,7 @@ class CierreForzadoTests(TestCase):
         with mock.patch('enjambre.providers.openai_compat._http_json', side_effect=fake) as h, \
                 mock.patch('enjambre.toolbelt.ejecutar_tool', return_value='ok'):
             out = openai_compat.chat_agentic('m', 'hi', 'k', 5, sesion=None, participante=None)
-        self.assertEqual(out, 'Resumen: escribí /home/fede/saludo3.txt')
+        self.assertEqual(out, 'Resumen: escribí /home/usuario/saludo3.txt')
         payloads = [c.args[1] for c in h.call_args_list]
         self.assertEqual(sum('tools' in p for p in payloads), toolbelt_mod.MAX_ROUNDS)
         self.assertEqual(sum('tools' not in p for p in payloads), 1)  # exactamente 1 cierre
@@ -1648,7 +1648,7 @@ class ModoMaquinaCliTests(TestCase):
     def test_las_sillas_http_no_operan_la_maquina(self, _h):
         """Ollama no tiene filesystem: sigue siendo charla por HTTP."""
         local = Participante.objects.create(
-            key='heis', nombre='Heisenberg', endpoint_url='http://192.168.0.7:11434',
+            key='heis', nombre='Heisenberg', endpoint_url='http://ollama.example:11434',
             endpoint_model='qwen3', activo=True)
         with mock.patch('enjambre.engine.ejecutar_http', return_value=('hola', False)) as http:
             Enjambre(self.sesion).enviar(local, 'hola')
@@ -1659,7 +1659,7 @@ class ModoMaquinaCliTests(TestCase):
         """Bug real (Parrot, Mesa 2): el líder integraba en un modo lee-RO con el comando de CHARLA
         (sin el flag de auto-aprobación) y opencode auto-rechazaba al querer verificar el resultado
         en la máquina real. Ahora el líder no es un caso aparte: opera la máquina como cualquiera."""
-        with self._parche_cli('verifiqué /home/fede/nombres.txt, quedó completo') as run:
+        with self._parche_cli('verifiqué /home/usuario/nombres.txt, quedó completo') as run:
             # editar=False es como lo llama `liderar` cuando el líder coordina con workers.
             Enjambre(self.sesion).enviar(self.cli, 'integrá lo que hicieron', editar=False)
         cli = [c for c in run.call_args_list if 'git' not in str(c.args[0][0])][0]
