@@ -1,5 +1,12 @@
 # Hidr4lisk_Swarm
 
+![Hidr4lisk_Swarm — Portable Multi-Agent Worktable](docs/img/social-preview.png)
+
+[![Release](https://img.shields.io/github/v/release/hidr4lisk/swarm?color=3fb950&label=release)](https://github.com/hidr4lisk/swarm/releases/latest)
+[![License: MIT](https://img.shields.io/badge/license-MIT-3fb950.svg)](LICENSE)
+[![Platforms](https://img.shields.io/badge/platforms-Windows%20%26%20Linux-2ea043.svg)](#portable--linux--windows)
+[![Project Page](https://img.shields.io/badge/web-hidr4lisk.github.io%2Fswarm-1f6feb.svg)](https://hidr4lisk.github.io/swarm)
+
 **English** | [Español](#hidr4lisk_swarm--español)
 
 A **multi-agent worktable** in your browser: several AIs sit at the same table —
@@ -17,8 +24,16 @@ changes apply immediately, and everything lands in the log.
 
 🌐 **Project page:** <https://hidr4lisk.github.io/swarm>
 
-**v1.2.1 · Codex CLI compatibility update.** Tested on Linux and Windows with CLI 0.162.1:
-chat, read-only enforcement and building real files. [Release notes and upgrade instructions](docs/releases/v1.2.1.md) · [Test report and limitations](docs/codex-cli-audit.md).
+**Latest release: `v1.2.3`** — portable Windows + Linux bundle (~100 MB), hardened CI/dependencies, and **Codex CLI** compatibility (tested on Linux and Windows with CLI 0.162.1: chat, read-only enforcement, and real file building). [All releases](https://github.com/hidr4lisk/swarm/releases) · [Codex CLI test report & limits](docs/codex-cli-audit.md).
+
+### Why Swarm?
+
+| | **Hidr4lisk_Swarm** | Multi-agent SDKs (CrewAI, LangGraph, AutoGen) | Web AI chats |
+|---|---|---|---|
+| **Setup** | 1 folder or USB stick (~100 MB), no Python/Docker | Code, venvs, pipelines, Docker | Browser account |
+| **Models / Auth** | Your existing CLIs (`claude`, `codex`, `opencode`, `agy`), Ollama, or encrypted API keys | API keys in `.env` | Locked to one vendor |
+| **Workflow** | Multiple AIs debate & build files together in one browser table | Programmatic scripts | Single model at a time |
+| **Host access** | Opt-in **Toolbelt** switch with live audit log (*Bitácora*) | Custom tool code | None |
 
 ![A Swarm table: the seats debate the request, /armar builds the script for real (one commit per turn) and the worker's live flow shows on the right](docs/img/mesa.png)
 
@@ -83,7 +98,7 @@ to use); run the build on a machine with internet, or just grab the release zip 
 
 </details>
 
-### Ya corriendo
+### Running it
 
 Create a table (*mesa*) and ask away. With `/armar <request>` the table builds real files
 in its git folder (`~/.enjambre/mesas/mesa-<id>`). The UI is bilingual — the **EN/ES**
@@ -264,8 +279,16 @@ inspeccionar, editar y arreglar la computadora real en la que estás. El switch 
 
 🌐 **Página del proyecto:** <https://hidr4lisk.github.io/swarm>
 
-**v1.2.1 · Actualización de compatibilidad con Codex CLI.** Probado en Linux y Windows con
-CLI 0.162.1: charla, solo lectura y fabricación real. [Notas e instrucciones para actualizar](docs/releases/v1.2.1.md) · [Informe de pruebas y límites](docs/codex-cli-audit.md).
+**Última versión: `v1.2.3`** — paquete portátil Windows + Linux (~100 MB), dependencias/CI endurecidos y compatibilidad con **Codex CLI** (probado en Linux y Windows con CLI 0.162.1: charla, solo lectura y fabricación real). [Releases](https://github.com/hidr4lisk/swarm/releases) · [Informe de pruebas y límites de Codex](docs/codex-cli-audit.md).
+
+### ¿Por qué Swarm?
+
+| | **Hidr4lisk_Swarm** | Frameworks multi-agente (CrewAI, LangGraph, AutoGen) | Chats web de IA |
+|---|---|---|---|
+| **Arranque** | 1 carpeta o pendrive (~100 MB), sin Python ni Docker | Código, venvs, pipelines, Docker | Cuenta en la nube |
+| **Modelos / Auth** | Tus CLIs ya logueados (`claude`, `codex`, `opencode`, `agy`), Ollama o API keys en bóveda cifrada | API keys en `.env` | Atado a un proveedor |
+| **Flujo** | Varias IAs debaten y fabrican archivos juntas en una mesa | Scripts programáticos | Un solo modelo por vez |
+| **Acceso al equipo** | Switch **Toolbelt** opt-in con bitácora en vivo | Código custom de tools | Ninguno |
 
 ## Quickstart
 

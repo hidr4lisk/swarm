@@ -7,8 +7,15 @@
 <meta name="description" content="Swarm: varias IAs en una misma mesa — charlan, debaten y actúan. Corre con tus API keys o CLIs, instalada o desde un pendrive. Linux y Windows, open source (MIT).">
 <meta property="og:title" content="Hidr4lisk_Swarm — multi-agent worktable in your browser">
 <meta property="og:description" content="Several AIs at one table — chat, debate and act. Runs on your API keys or CLIs, installed or from a pendrive. Linux & Windows, open source (MIT).">
+<meta property="og:url" content="https://hidr4lisk.github.io/swarm">
 <meta property="og:image" content="https://hidr4lisk.github.io/swarm/docs/img/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
 <meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hidr4lisk_Swarm — multi-agent worktable in your browser">
+<meta name="twitter:description" content="Several AIs at one table — chat, debate and act. Portable ~100 MB folder or USB stick (Windows & Linux), no Docker, no Python, MIT.">
+<meta name="twitter:image" content="https://hidr4lisk.github.io/swarm/docs/img/social-preview.png">
 <style>
 :root{
   --bg:#0a0e0c; --surface:#0d1310; --surface2:#131a16;
@@ -90,6 +97,8 @@ h2{font-size:clamp(1.9rem,4.5vw,2.9rem);line-height:1.15;letter-spacing:-.5px;ma
 .btn-secondary{border:1px solid var(--border-strong);color:var(--text-soft);}
 .btn:hover{transform:translateY(-2px);}
 .hero .relnote{margin-top:26px;color:var(--text-disabled);font-size:.86rem;}
+.hero .hero-media{max-width:760px;margin:34px auto 0;border:1px solid var(--border-strong);border-radius:14px;overflow:hidden;background:var(--surface);box-shadow:0 18px 60px rgba(0,0,0,.55);}
+.hero .hero-media video{display:block;width:100%;height:auto;}
 .hero .os-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px;}
 .os{display:inline-flex;align-items:center;gap:9px;font-size:.9rem;font-weight:700;color:var(--text-soft);
   border:1px solid var(--border-strong);border-radius:22px;padding:7px 17px;background:var(--surface);}
@@ -298,6 +307,11 @@ footer a{color:var(--text-dim);}
          desde el workflow al publicar cada release: no se toca a mano. -->
     <p class="dl-ver" id="dl-ver">v1.2.3 · <span data-i18n="dl_upd">última actualización</span> 08/12/2026 · Windows + Linux · ~100 MB</p>
     <p class="relnote" data-i18n="relnote">una carpeta que se basta sola · Linux &amp; Windows · sin instalar, sin cuenta</p>
+    <div class="hero-media">
+      <video autoplay muted loop playsinline preload="metadata" poster="docs/img/social-preview.png" aria-label="Hidr4lisk_Swarm — mesa multi-agente portátil desde un pendrive">
+        <source src="docs/img/swarm-intro.mp4" type="video/mp4">
+      </video>
+    </div>
   </div>
 </header>
 
