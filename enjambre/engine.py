@@ -415,9 +415,13 @@ def ejecutar_http(participante, prompt, timeout):
         'model': participante.endpoint_model,
         'prompt': prompt,
         'stream': False,
-        # Refuerzo anti-loop: un modelo chico tiende a copiar sus propias respuestas del
-        # contexto de la mesa. repeat_penalty + ventana amplia + algo de temperatura lo evitan.
-        'options': {'temperature': 0.7, 'repeat_penalty': 1.3, 'repeat_last_n': 256},
+        # Sin razonamiento: la mesa lo descarta (`quitar_think`) y en un modelo local se come el
+        # timeout del turno. Los modelos que no razonan aceptan `false` sin error.
+        'think': False,
+        # Refuerzo anti-loop: un modelo chico tiende a copiar sus propias respuestas del contexto
+        # de la mesa. Suave a propósito: con 1.3 un modelo de 35B evitaba las palabras ya dichas y
+        # deformaba nombres técnicos («msfd» por «msfconsole»; medido 2026-12-25).
+        'options': {'temperature': 0.4, 'repeat_penalty': 1.1, 'repeat_last_n': 256},
     }).encode()
     req = urllib.request.Request(url, data=body, headers={'Content-Type': 'application/json'})
     try:
