@@ -7,4 +7,4 @@ la landing (Pages sale de main) dicen la misma versión.
 
 No se edita a mano.
 """
-__version__ = 'v1.2.3'
+__version__ = 'v1.2.4'

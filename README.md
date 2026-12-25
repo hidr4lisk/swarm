@@ -24,7 +24,7 @@ changes apply immediately, and everything lands in the log.
 
 🌐 **Project page:** <https://hidr4lisk.github.io/swarm>
 
-**Latest release: `v1.2.3`** — portable Windows + Linux bundle (~100 MB), hardened CI/dependencies, and **Codex CLI** compatibility (tested on Linux and Windows with CLI 0.162.1: chat, read-only enforcement, and real file building). [All releases](https://github.com/hidr4lisk/swarm/releases) · [Codex CLI test report & limits](docs/codex-cli-audit.md).
+**Latest release: `v1.2.4`** — portable Windows + Linux bundle (~100 MB), better answers from local Ollama models, hardened CI/dependencies, and **Codex CLI** compatibility (tested on Linux and Windows with CLI 0.162.1: chat, read-only enforcement, and real file building). [All releases](https://github.com/hidr4lisk/swarm/releases) · [Codex CLI test report & limits](docs/codex-cli-audit.md).
 
 ### Why Swarm?
 
@@ -279,7 +279,7 @@ inspeccionar, editar y arreglar la computadora real en la que estás. El switch 
 
 🌐 **Página del proyecto:** <https://hidr4lisk.github.io/swarm>
 
-**Última versión: `v1.2.3`** — paquete portátil Windows + Linux (~100 MB), dependencias/CI endurecidos y compatibilidad con **Codex CLI** (probado en Linux y Windows con CLI 0.162.1: charla, solo lectura y fabricación real). [Releases](https://github.com/hidr4lisk/swarm/releases) · [Informe de pruebas y límites de Codex](docs/codex-cli-audit.md).
+**Última versión: `v1.2.4`** — paquete portátil Windows + Linux (~100 MB), mejores respuestas con modelos locales de Ollama, dependencias/CI endurecidos y compatibilidad con **Codex CLI** (probado en Linux y Windows con CLI 0.162.1: charla, solo lectura y fabricación real). [Releases](https://github.com/hidr4lisk/swarm/releases) · [Informe de pruebas y límites de Codex](docs/codex-cli-audit.md).
 
 ### ¿Por qué Swarm?
 
